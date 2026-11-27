@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F0F9FF">
+
+    <!-- স্ট্যাটাস বার/কাটআউটের সাথে না মিশতে উপরের টপ-হেডার -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#0284C7"
+        android:paddingTop="38dp"
+        android:paddingBottom="14dp"
+        android:paddingHorizontal="14dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:elevation="4dp">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/baseline_arrow_back_24"
+            app:tint="#FFFFFF"
+            android:contentDescription="পেছনে যান" />
+
+        <TextView
+            android:id="@+id/tvCategoryHeader"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:textColor="#FFFFFF"
+            android:textSize="25sp"
+            android:text="ভিডিও লিস্ট"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:fontFamily="@font/hind_siliguri_regular"
+            android:maxLines="1"
+            android:ellipsize="end" />
+    </LinearLayout>
+
+    <!-- ভিডিও লিস্টের পেছনে সুন্দর Frame/Card কন্টেইনার -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="8dp">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvVideos"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="12dp" />
+    </FrameLayout>
+
+</LinearLayout>

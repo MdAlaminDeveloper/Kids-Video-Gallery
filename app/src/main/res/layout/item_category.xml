@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp">
+
+    <!-- পেছনের রঙিন CardView লেয়ার -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardBackLayer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="7dp"
+        android:layout_marginStart="7dp"
+        app:cardBackgroundColor="#FFB703"
+        app:cardCornerRadius="22dp"
+        app:cardElevation="2dp" />
+
+    <!-- সামনের মূল CardView -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardFrontLayer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="5dp"
+        android:layout_marginBottom="5dp"
+        app:cardBackgroundColor="#FFFFFF"
+        app:cardCornerRadius="22dp"
+        app:cardElevation="6dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/ivCatThumb"
+                android:layout_width="match_parent"
+                android:layout_height="145dp"
+                android:scaleType="centerCrop"
+                android:background="#FFE4D6" />
+
+            <TextView
+                android:id="@+id/tvCatName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="12dp"
+                android:paddingTop="10dp"
+                android:text="ক্যাটাগরি নাম"
+                android:gravity="center"
+                android:textSize="25sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/hind_siliguri_regular"
+                android:textColor="#1E293B"
+                android:maxLines="1"
+                android:ellipsize="end" />
+            <View
+                android:layout_width="wrap_content"
+                android:layout_height="5dp"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="20dp"
+                android:background="@color/black"/>
+
+            <TextView
+                android:id="@+id/tvCatCount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="12dp"
+                android:paddingBottom="12dp"
+                android:textSize="15sp"
+                android:fontFamily="@font/hind_siliguri_regular"
+                android:textColor="#FF6B35" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+</FrameLayout>

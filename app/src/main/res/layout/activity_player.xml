@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#000000">
+
+    <!-- উপরের অংশ: ভিডিও প্লেয়ার -->
+    <FrameLayout
+        android:id="@+id/playerContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.media3.ui.PlayerView
+            android:id="@+id/playerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:resize_mode="fit"
+            app:use_controller="true" />
+
+        <!-- স্ক্রিন লক ওভারলে -->
+        <View
+            android:id="@+id/lockOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- ফুল-স্ক্রিন / পোর্ট্রেট লিস্ট টগল বাটন -->
+        <ImageButton
+            android:id="@+id/btnToggleList"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="56dp"
+            android:background="@android:drawable/dialog_holo_dark_frame"
+            android:src="@android:drawable/arrow_up_float"
+            android:contentDescription="Toggle Full Screen" />
+
+        <!-- চাইল্ড লক বাটন (২ সেকেন্ড চেপে ধরলে লক/আনলক) -->
+        <ImageButton
+            android:id="@+id/btnChildLock"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_gravity="top|end"
+            android:layout_margin="16dp"
+            android:background="@android:drawable/dialog_holo_dark_frame"
+            android:src="@android:drawable/ic_lock_idle_lock" />
+    </FrameLayout>
+
+    <!-- নিচের অংশ: বাকি ভিডিওগুলোর লিস্ট (ডিফল্টভাবে খোলা থাকবে) -->
+    <LinearLayout
+        android:id="@+id/listContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1.4"
+        android:orientation="vertical"
+        android:background="#F0F9FF"
+        android:visibility="visible">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#0284C7"
+            android:padding="12dp"
+            android:text="📋 অন্যান্য কার্টুন"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:fontFamily="@font/hind_siliguri_regular" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvMiniVideos"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="6dp"
+            android:clipToPadding="false" />
+    </LinearLayout>
+
+</LinearLayout>
